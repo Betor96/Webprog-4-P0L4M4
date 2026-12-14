@@ -1,0 +1,36 @@
+.alkalmazas { min-height: 100vh; display: flex; }
+.oldalsav {
+  width: 238px;
+  flex: 0 0 238px;
+  min-height: 100vh;
+  padding: 26px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  background: #17243a;
+  color: #fff;
+}
+.marka { display: flex; align-items: center; gap: 11px; padding: 0 10px 34px; color: #fff; font-size: 19px; font-weight: 700; text-decoration: none; }
+.marka-jel { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #45bba5; color: #102b32; font-size: 19px; }
+.menu-cim { padding: 0 12px 12px; color: #8793a7; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; }
+nav { display: grid; gap: 6px; }
+nav a { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; color: #c3ccda; font-size: 14px; text-decoration: none; transition: background .15s, color .15s; }
+nav a:hover, nav a.aktiv { background: #263752; color: #fff; }
+nav a.aktiv { box-shadow: inset 3px 0 #45bba5; }
+.menu-jel { width: 19px; color: #8fa0b8; font-size: 18px; text-align: center; }
+.oldalsav-alja { margin-top: auto; padding: 14px 10px 0; border-top: 1px solid #30405a; color: #8492a8; font-size: 11px; }
+.fo-resz { min-width: 0; flex: 1; }
+.fejlec { height: 76px; padding: 0 34px; display: flex; align-items: center; justify-content: space-between; background: #fff; border-bottom: 1px solid #e8ebf2; color: #687386; font-size: 13px; }
+.kijelentkezes { padding: 9px 14px; border: 1px solid #e2e6ee; border-radius: 7px; background: #fff; color: #354156; font-size: 13px; cursor: pointer; }
+.kijelentkezes:hover { background: #f5f7fa; }
+.tartalom { width: min(1200px, 100%); margin: 0 auto; padding: 32px 34px 50px; }
+@media (max-width: 760px) {
+  .alkalmazas { display: block; }
+  .oldalsav { width: 100%; min-height: auto; padding: 14px 16px; }
+  .marka { padding: 0 5px 15px; }
+  .menu-cim, .oldalsav-alja { display: none; }
+  nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  nav a { justify-content: center; gap: 6px; padding: 10px 5px; font-size: 12px; }
+  nav a.aktiv { box-shadow: inset 0 -3px #45bba5; }
+  .fejlec { height: 58px; padding: 0 18px; }
+  .tartalom { padding: 24px 16px 36px; }
+}

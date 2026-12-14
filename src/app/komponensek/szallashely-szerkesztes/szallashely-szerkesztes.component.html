@@ -1,0 +1,95 @@
+<div class="oldal-fejlec">
+  <div>
+    <h1>{{ szerkesztes ? 'Szálláshely szerkesztése' : 'Új szálláshely' }}</h1>
+    <p>Add meg a szálláshely adatait és a szobatípusok árait.</p>
+  </div>
+</div>
+
+@if (betoltes) {
+  <p class="allapot-szoveg">Adatok betöltése...</p>
+} @else {
+  <form class="szerkeszto-panel" [formGroup]="urlap" (ngSubmit)="mentes()">
+    <div class="urlap-racs">
+      <div class="urlap-mezok">
+        <div class="mezocsoport">
+          <label for="nev">Név <span>*</span></label>
+          <input id="nev" type="text" formControlName="nev" placeholder="Szálláshely neve">
+          @if (urlap.controls.nev.touched && urlap.controls.nev.invalid) { <small>A név megadása kötelező.</small> }
+        </div>
+
+        <div class="mezocsoport">
+          <label for="varos">Város <span>*</span></label>
+          <input id="varos" type="text" formControlName="varos" placeholder="Pl. Eger">
+          @if (urlap.controls.varos.touched && urlap.controls.varos.invalid) { <small>A város megadása kötelező.</small> }
+        </div>
+
+        <div class="mezocsoport">
+          <label for="cim">Cím <span>*</span></label>
+          <input id="cim" type="text" formControlName="cim" placeholder="Utca, házszám">
+          @if (urlap.controls.cim.touched && urlap.controls.cim.invalid) { <small>A cím megadása kötelező.</small> }
+        </div>
+
+        <div class="mezocsoport">
+          <label for="kategoria">Kategória <span>*</span></label>
+          <select id="kategoria" formControlName="kategoria">
+            <option value="Hotel">Hotel</option>
+            <option value="Pension">Panzió</option>
+            <option value="Apartment">Apartman</option>
+            <option value="Guesthouse">Vendégház</option>
+          </select>
+        </div>
+
+        <div class="mezocsoport">
+          <label for="leiras">Leírás</label>
+          <textarea id="leiras" rows="4" formControlName="leiras" placeholder="Rövid leírás a szálláshelyről"></textarea>
+        </div>
+
+        <div class="mezocsoport">
+          <label for="kepUrl">Kép URL</label>
+          <input id="kepUrl" type="url" formControlName="kepUrl" placeholder="https://...">
+        </div>
+      </div>
+
+      <div class="jobb-oszlop">
+        <div class="kep-elozetes">
+          @if (urlap.controls.kepUrl.value) {
+            <img [src]="urlap.controls.kepUrl.value" alt="Szálláshely előnézeti képe">
+          } @else {
+            <div class="kep-helye">A kép előnézete itt jelenik meg</div>
+          }
+        </div>
+        <section class="arak-resz">
+          <h2>Szobák árai</h2>
+          <p>Az árak egy éjszakára vonatkoznak.</p>
+          <div class="ar-mezo">
+            <label for="standardAr">Standard szoba <span>2 fő</span></label>
+            <div><input id="standardAr" type="number" min="0" step="1" formControlName="standardAr"><b>Ft</b></div>
+            @if (urlap.controls.standardAr.touched && urlap.controls.standardAr.invalid) { <small>Az ár nem lehet 0-nál kisebb.</small> }
+          </div>
+          <div class="ar-mezo">
+            <label for="superiorAr">Superior szoba <span>3 fő</span></label>
+            <div><input id="superiorAr" type="number" min="0" step="1" formControlName="superiorAr"><b>Ft</b></div>
+            @if (urlap.controls.superiorAr.touched && urlap.controls.superiorAr.invalid) { <small>Az ár nem lehet 0-nál kisebb.</small> }
+          </div>
+          <div class="ar-mezo">
+            <label for="csaladiAr">Családi szoba <span>4 fő</span></label>
+            <div><input id="csaladiAr" type="number" min="0" step="1" formControlName="csaladiAr"><b>Ft</b></div>
+            @if (urlap.controls.csaladiAr.touched && urlap.controls.csaladiAr.invalid) { <small>Az ár nem lehet 0-nál kisebb.</small> }
+          </div>
+        </section>
+      </div>
+    </div>
+
+    @if (hibaUzenet) {
+      <div class="hiba-doboz">{{ hibaUzenet }}</div>
+    }
+
+    <div class="urlap-alja">
+      <span>A csillaggal jelölt mezők kitöltése kötelező.</span>
+      <div>
+        <a class="megse-gomb" routerLink="/szallashelyek">Mégse</a>
+        <button class="mentes-gomb" type="submit" [disabled]="mentesFolyamatban">{{ mentesFolyamatban ? 'Mentés...' : 'Mentés' }}</button>
+      </div>
+    </div>
+  </form>
+}

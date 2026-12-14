@@ -1,0 +1,18 @@
+.belepes-oldal { min-height: 100vh; padding: 24px; display: grid; place-items: center; background: #f1f4f9; }
+.belepes-kartya { width: min(420px, 100%); padding: 40px; border: 1px solid #e5e9f0; border-radius: 16px; background: #fff; box-shadow: 0 14px 45px rgba(27, 43, 68, .07); }
+.logo-jel { width: 46px; height: 46px; margin: 0 auto 15px; display: grid; place-items: center; border-radius: 13px; background: #45bba5; color: #102b32; font-size: 25px; font-weight: 800; }
+h1 { margin: 0; color: #1c2a40; text-align: center; font-size: 25px; }
+.alcim { margin: 7px 0 30px; color: #7a8495; text-align: center; font-size: 13px; }
+form { display: grid; gap: 9px; }
+label { margin-top: 8px; color: #354156; font-size: 13px; font-weight: 600; }
+input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #dfe4ec; border-radius: 7px; outline: none; color: #263247; }
+input:focus { border-color: #45bba5; box-shadow: 0 0 0 3px rgba(69, 187, 165, .13); }
+.mezo-hiba { color: #c44747; font-size: 11px; }
+.hiba-uzenet { padding: 11px; border-radius: 7px; background: #fff0ef; color: #b43e3e; font-size: 12px; }
+.fo-gomb { min-height: 44px; border: 0; border-radius: 7px; background: #238f80; color: #fff; font-weight: 600; cursor: pointer; }
+.fo-gomb:hover { background: #197d70; }
+.fo-gomb:disabled { opacity: .65; cursor: wait; }
+.belepes-gomb { margin-top: 15px; }
+.teszt-adat { margin-top: 24px; padding-top: 17px; border-top: 1px solid #edf0f4; color: #7c8696; text-align: center; font-size: 12px; }
+.teszt-adat strong { color: #465166; }
+@media (max-width: 480px) { .belepes-kartya { padding: 30px 22px; } }

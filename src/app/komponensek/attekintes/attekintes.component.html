@@ -1,0 +1,93 @@
+<div class="oldal-fejlec">
+  <div>
+    <h1>Áttekintés</h1>
+    <p>A szálláshelyek napi adatainak összefoglalója.</p>
+  </div>
+</div>
+
+@if (szallashelyek().length) {
+  <div class="valaszto-sor">
+    <label for="szallashely-valaszto">Szálláshely kiválasztása</label>
+    <select id="szallashely-valaszto" [value]="kivalasztottAzonosito()" (change)="szallasValtas($any($event.target).value)">
+      @for (szallashely of szallashelyek(); track szallashely.id) {
+        <option [value]="szallashely.id">{{ szallashely.name }}</option>
+      }
+    </select>
+  </div>
+
+  @if (betoltes) {
+    <p class="allapot-szoveg">Adatok betöltése...</p>
+  }
+
+  @if (adatok(); as attekintes) {
+    <div class="statisztika-racs">
+      <app-statisztika-kartya cim="Mai foglalások" [ertek]="attekintes.today.booked" />
+      <app-statisztika-kartya cim="Mai érkezések" [ertek]="attekintes.today.checkIns" />
+      <app-statisztika-kartya cim="Mai távozások" [ertek]="attekintes.today.checkOuts" />
+    </div>
+
+    <div class="listak-racs">
+      <section class="panel">
+        <div class="panel-fejlec">
+          <h2>Legutóbbi foglalások</h2>
+          <span>Legfeljebb 4 elem</span>
+        </div>
+        @if (attekintes.recentBookings.length) {
+          <div class="tabla-gorgeto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Azonosító</th>
+                  <th>Vendég</th>
+                  <th>Érkezés</th>
+                  <th>Távozás</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (foglalas of attekintes.recentBookings; track foglalas.id) {
+                  <tr>
+                    <td class="azonosito">{{ foglalas.id }}</td>
+                    <td>{{ foglalas.guestName }}</td>
+                    <td>{{ foglalas.start | date:'yyyy.MM.dd' }}</td>
+                    <td>{{ foglalas.end | date:'yyyy.MM.dd' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <div class="ures-lista">Ehhez a szálláshelyhez még nincs foglalás.</div>
+        }
+      </section>
+
+      <section class="panel">
+        <div class="panel-fejlec">
+          <h2>Közelgő érkezések</h2>
+          <span>2 napon belül</span>
+        </div>
+        @if (attekintes.upcomingCheckIns.length) {
+          <div class="erkezes-lista">
+            @for (erkezes of attekintes.upcomingCheckIns; track erkezes.guestName + erkezes.date) {
+              <article class="erkezes-elem">
+                <img [src]="erkezes.imageUrl || 'https://picsum.photos/seed/stayadmin/120/90'" [alt]="erkezes.propertyName">
+                <div>
+                  <strong>{{ erkezes.guestName }}</strong>
+                  <span>{{ erkezes.propertyName }}</span>
+                  <small>{{ erkezes.date | date:'yyyy.MM.dd' }}</small>
+                </div>
+              </article>
+            }
+          </div>
+        } @else {
+          <div class="ures-lista">Nincs közelgő érkezés.</div>
+        }
+      </section>
+    </div>
+  }
+} @else if (!hibaUzenet) {
+  <div class="ures-oldal">Még nincs felvehető szálláshely. Először hozz létre egyet a Szálláshelyek menüpontban.</div>
+}
+
+@if (hibaUzenet) {
+  <div class="hiba-doboz">{{ hibaUzenet }}</div>
+}

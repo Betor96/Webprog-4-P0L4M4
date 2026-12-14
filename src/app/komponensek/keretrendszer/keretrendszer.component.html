@@ -1,0 +1,31 @@
+<div class="alkalmazas">
+  <aside class="oldalsav">
+    <a class="marka" routerLink="/attekintes">
+      <span class="marka-jel">S</span>
+      <span>StayAdmin</span>
+    </a>
+    <div class="menu-cim">MENÜ</div>
+    <nav>
+      <a routerLink="/attekintes" routerLinkActive="aktiv" [routerLinkActiveOptions]="{ exact: true }">
+        <span class="menu-jel">⌂</span> Áttekintés
+      </a>
+      <a routerLink="/szallashelyek" routerLinkActive="aktiv">
+        <span class="menu-jel">▦</span> Szálláshelyek
+      </a>
+      <a routerLink="/foglalasok" routerLinkActive="aktiv">
+        <span class="menu-jel">▤</span> Foglalások
+      </a>
+    </nav>
+    <div class="oldalsav-alja">Szálláshely-kezelő felület</div>
+  </aside>
+
+  <div class="fo-resz">
+    <header class="fejlec">
+      <span>Adminisztráció</span>
+      <button class="kijelentkezes" type="button" (click)="kijelentkezes()">Kijelentkezés</button>
+    </header>
+    <main class="tartalom">
+      <router-outlet />
+    </main>
+  </div>
+</div>

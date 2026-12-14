@@ -1,0 +1,30 @@
+.oldal-fejlec { margin-bottom: 25px; }
+h1 { margin: 0; color: #1d2b40; font-size: 25px; }
+.oldal-fejlec p { margin: 7px 0 0; color: #7a8495; font-size: 13px; }
+.statisztika-racs { margin-bottom: 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.foglalas-panel { overflow: hidden; border: 1px solid #e8ebf2; border-radius: 12px; background: #fff; }
+.panel-fejlec { min-height: 75px; padding: 16px 19px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-bottom: 1px solid #edf0f4; }
+.panel-fejlec h2 { margin: 0 0 5px; color: #29364a; font-size: 15px; }
+.panel-fejlec span { color: #8a94a3; font-size: 11px; }
+select { min-width: 170px; height: 39px; padding: 0 10px; border: 1px solid #dfe4ec; border-radius: 7px; background: #fff; color: #465268; outline: none; font-size: 12px; }
+select:focus { border-color: #45bba5; }
+.tabla-gorgeto { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { padding: 13px 14px; background: #fafbfc; color: #818b9d; font-size: 11px; font-weight: 600; white-space: nowrap; }
+td { padding: 14px; border-top: 1px solid #f0f2f6; color: #536075; font-size: 12px; }
+.vendeg-nev { min-width: 175px; color: #344157; font-weight: 600; }
+.statusz-cimke { padding: 5px 8px; display: inline-block; border-radius: 20px; font-size: 10px; white-space: nowrap; }
+.fuggo { background: #fff4df; color: #a87520; }
+.visszaigazolt { background: #e6f6f1; color: #27836f; }
+.lemondott { background: #fcecec; color: #b64c4c; }
+.muvelet-gombok { min-width: 105px; display: flex; flex-wrap: wrap; gap: 6px; }
+.muvelet-gombok button { min-height: 30px; padding: 0 8px; border: 1px solid #dfe4ec; border-radius: 5px; background: #fff; font-size: 10px; cursor: pointer; white-space: nowrap; }
+.elfogad-gomb { color: #27836f; }
+.elfogad-gomb:hover { border-color: #a8d7ca; background: #f4fbf8; }
+.lemond-gomb { color: #b64c4c; }
+.lemond-gomb:hover { border-color: #e7b6b6; background: #fff8f8; }
+.ures-lista { padding: 28px 18px; color: #8a93a2; font-size: 13px; }
+.hiba-doboz { margin: 15px; padding: 13px 15px; border-radius: 8px; background: #fff0ef; color: #b43e3e; font-size: 13px; }
+.allapot-szoveg { padding: 0 18px; color: #7a8495; font-size: 13px; }
+@media (max-width: 900px) { .statisztika-racs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .statisztika-racs { grid-template-columns: 1fr 1fr; } .panel-fejlec { align-items: flex-start; flex-direction: column; } select { width: 100%; } }
